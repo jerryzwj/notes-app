@@ -29,3 +29,11 @@ android-app/dist/
 *.jks
 # 根目录下的开发期截图，不随仓库发布
 /*.png
+
+# 本地调试产物
+ui*.xml
+em-*.png
+build-*.log
+deploy-*.log
+*.apk
+
