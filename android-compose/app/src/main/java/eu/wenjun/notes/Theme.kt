@@ -1,5 +1,6 @@
 package eu.wenjun.notes
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -9,7 +10,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 
 /**
  * 外观：默认浅色（米白底 + 白卡片 + 翠绿强调），可切深色（深墨绿石墨底 + 亮翠绿强调）。
@@ -19,27 +22,30 @@ object Look {
     var dark by mutableStateOf(false)
 }
 
-private val LightBg = Color(0xFFF6F8F5)
+private val LightBg = Color(0xFFE8F1EC)
+private val LightBgTop = Color(0xFFF2F9F5)
 private val LightPanel = Color(0xFFFFFFFF)
-private val LightPanel2 = Color(0xFFEDF2EE)
-private val LightInk = Color(0xFF16211C)
-private val LightInk2 = Color(0xFF4B5852)
-private val LightMuted = Color(0xFF85928B)
-private val LightLine = Color(0xFFDDE4DF)
+private val LightPanel2 = Color(0xFFEDF4F0)
+private val LightInk = Color(0xFF0B1A14)
+private val LightInk2 = Color(0xFF4A5851)
+private val LightMuted = Color(0xFF82908A)
+private val LightLine = Color(0xFFDCE7E1)
 private val LightAccent = Color(0xFF0E9E74)
 private val LightDanger = Color(0xFFD2473F)
 
-private val DarkBg = Color(0xFF111614)
-private val DarkPanel = Color(0xFF161C19)
-private val DarkPanel2 = Color(0xFF212A26)
-private val DarkInk = Color(0xFFF1F5F2)
-private val DarkInk2 = Color(0xFFB7C4BD)
-private val DarkMuted = Color(0xFF7E8D86)
-private val DarkLine = Color(0xFF2C3733)
-private val DarkAccent = Color(0xFF45D6A6)
+private val DarkBg = Color(0xFF070D0B)
+private val DarkBgTop = Color(0xFF0D1A15)
+private val DarkPanel = Color(0xFF141E1A)
+private val DarkPanel2 = Color(0xFF1E2A25)
+private val DarkInk = Color(0xFFEEF7F2)
+private val DarkInk2 = Color(0xFFB0C1BA)
+private val DarkMuted = Color(0xFF77887F)
+private val DarkLine = Color(0xFF25322C)
+private val DarkAccent = Color(0xFF3DDCAA)
 private val DarkDanger = Color(0xFFF08C82)
 
 val Bg: Color get() = if (Look.dark) DarkBg else LightBg
+val BgTop: Color get() = if (Look.dark) DarkBgTop else LightBgTop
 val Panel: Color get() = if (Look.dark) DarkPanel else LightPanel
 val Panel2: Color get() = if (Look.dark) DarkPanel2 else LightPanel2
 val Ink: Color get() = if (Look.dark) DarkInk else LightInk
@@ -53,7 +59,15 @@ val Danger: Color get() = if (Look.dark) DarkDanger else LightDanger
 val AccentInk: Color get() = if (Look.dark) Color(0xFF06211A) else Color(0xFFFFFFFF)
 
 /** 强调色的浅底：选中态胶囊、聚焦环用。 */
-val AccentSoft: Color get() = if (Look.dark) Color(0x2E45D6A6) else Color(0x1F0E9E74)
+val AccentSoft: Color get() = if (Look.dark) Color(0x2E3DDCAA) else Color(0x1F0E9E74)
+
+/** 整屏背景：自上而下的极淡渐变，模拟流体云的光感，避免大块死平色。 */
+val BgBrush: Brush get() = Brush.verticalGradient(listOf(BgTop, Bg))
+
+/** 卡片、胶囊统一圆角，和网页端的 22px 对齐。 */
+val CardShape = RoundedCornerShape(22.dp)
+val CardShapeSm = RoundedCornerShape(18.dp)
+val PillShape = RoundedCornerShape(50)
 
 @Composable
 private fun notesColorScheme(): ColorScheme =

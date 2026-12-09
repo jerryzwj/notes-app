@@ -2,6 +2,7 @@ package eu.wenjun.notes
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -51,6 +52,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
@@ -137,17 +139,17 @@ fun EditorScreen(vm: NotesViewModel) {
             }
     }
 
-    Column(Modifier.fillMaxSize().background(Bg)) {
+    Column(Modifier.fillMaxSize().background(BgBrush)) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 4.dp),
+                .padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
                 modifier = Modifier
-                    .size(34.dp)
-                    .background(Panel2, RoundedCornerShape(50.dp))
+                    .size(36.dp)
+                    .background(Panel2, PillShape)
                     .clickable { close() },
                 contentAlignment = Alignment.Center
             ) {
@@ -171,10 +173,10 @@ fun EditorScreen(vm: NotesViewModel) {
             Spacer(Modifier.weight(1f))
             Box(
                 modifier = Modifier
-                    .height(34.dp)
-                    .background(AccentSoft, RoundedCornerShape(50.dp))
+                    .height(36.dp)
+                    .background(AccentSoft, PillShape)
                     .clickable { preview = !preview }
-                    .padding(horizontal = 16.dp),
+                    .padding(horizontal = 18.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
@@ -188,8 +190,8 @@ fun EditorScreen(vm: NotesViewModel) {
             Box {
                 Box(
                     modifier = Modifier
-                        .size(34.dp)
-                        .background(Panel2, RoundedCornerShape(50.dp))
+                        .size(36.dp)
+                        .background(Panel2, PillShape)
                         .clickable { menu = true },
                     contentAlignment = Alignment.Center
                 ) {
@@ -283,18 +285,18 @@ fun EditorScreen(vm: NotesViewModel) {
                     }
                 }
             )
-            Box(Modifier.fillMaxWidth().height(1.dp).background(Line))
+            Box(Modifier.fillMaxWidth().height(1.dp).padding(horizontal = 16.dp).background(Line))
             BasicTextField(
                 value = body,
                 onValueChange = { body = it },
-                textStyle = TextStyle(color = Ink, fontSize = 15.sp, lineHeight = 24.sp),
+                textStyle = TextStyle(color = Ink, fontSize = 15.sp, lineHeight = 25.sp),
                 cursorBrush = SolidColor(Accent),
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
                     .focusRequester(bodyFocus)
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
                 decorationBox = { inner ->
                     Box {
                         if (body.text.isEmpty()) Text("开始写点什么…支持 Markdown", color = Muted, fontSize = 15.sp)
@@ -302,7 +304,7 @@ fun EditorScreen(vm: NotesViewModel) {
                     }
                 }
             )
-            Box(Modifier.fillMaxWidth().height(1.dp).background(Line))
+            Spacer(Modifier.height(2.dp))
             FormatBar(
                 onBold = { body = body.wrap("**", "**", "粗体") },
                 onItalic = { body = body.wrap("*", "*", "斜体") },
@@ -341,10 +343,12 @@ private fun FormatBar(
 ) {
     Row(
         modifier = Modifier
-            .fillMaxWidth()
-            .background(Panel)
+            .padding(horizontal = 10.dp, vertical = 6.dp)
+            .height(48.dp)
+            .background(Panel, PillShape)
+            .border(1.dp, Line, PillShape)
             .horizontalScroll(rememberScrollState())
-            .padding(horizontal = 4.dp, vertical = 2.dp),
+            .padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         ToolButton(Icons.Rounded.FormatBold, "加粗", onBold)
@@ -362,7 +366,13 @@ private fun FormatBar(
 
 @Composable
 private fun ToolButton(icon: ImageVector, label: String, onClick: () -> Unit) {
-    IconButton(onClick = onClick, modifier = Modifier.size(38.dp)) {
+    Box(
+        modifier = Modifier
+            .size(38.dp)
+            .clip(PillShape)
+            .clickable { onClick() },
+        contentAlignment = Alignment.Center
+    ) {
         Icon(icon, contentDescription = label, tint = Ink2, modifier = Modifier.size(18.dp))
     }
 }

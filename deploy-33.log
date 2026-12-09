@@ -1,0 +1,23 @@
+
+ ⛅️ wrangler 4.61.0 (update available 4.172.1)
+──────────────────────────────────────────────
+🌀 Building list of assets...
+✨ Read 12 files from the assets directory D:\code\notes-app\public
+🌀 Starting asset upload...
+🌀 Found 2 new or modified static assets to upload. Proceeding with upload...
++ /sw.js
++ /style.css
+Uploaded 1 of 2 assets
+Uploaded 2 of 2 assets
+✨ Success! Uploaded 2 files (10 already uploaded) (1.69 sec)
+
+Total Upload: 19.61 KiB / gzip: 6.01 KiB
+Your Worker has access to the following bindings:
+Binding                                                         Resource                  
+env.ASSETS                                                      Assets                    
+env.UPSTASH_URL ("https://finer-jackal-246338.upstash.io")      Environment Variable      
+
+Uploaded notes (5.96 sec)
+Deployed notes triggers (2.77 sec)
+  note.wenjun.eu.org (custom domain)
+Current Version ID: 6c6a8370-b685-47e4-9bc4-73d4828c58a0

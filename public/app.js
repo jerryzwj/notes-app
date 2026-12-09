@@ -899,7 +899,7 @@
     const pref = mode === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode;
     document.documentElement.dataset.theme = pref;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = pref === 'dark' ? '#111614' : '#f6f8f5';
+    if (meta) meta.content = pref === 'dark' ? '#060b09' : '#eff5f2';
   }
 
   function toggleTheme() {

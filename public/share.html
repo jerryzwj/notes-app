@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#161618" />
+  <meta name="theme-color" content="#060b09" />
   <title>分享的笔记</title>
   <link rel="stylesheet" href="/style.css" />
   <link rel="icon" href="/icon-192.png" />
@@ -23,9 +23,10 @@
   <script src="/markdown.js"></script>
   <script>
     (function () {
-      document.documentElement.dataset.theme = 'dark';
+      var dark = matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = '#161618';
+      if (meta) meta.content = dark ? '#060b09' : '#eff5f2';
 
       var slug = (location.pathname.match(/\/s\/([a-z0-9]{6,40})/) || [])[1] || '';
       var box = document.getElementById('content');

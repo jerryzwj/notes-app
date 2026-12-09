@@ -3,6 +3,7 @@ package eu.wenjun.notes
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -89,14 +90,14 @@ fun ListScreen(vm: NotesViewModel) {
         if (vm.token != null) vm.refresh()
     }
 
-    Column(Modifier.fillMaxSize().background(Bg)) {
+    Column(Modifier.fillMaxSize().background(BgBrush)) {
         ListHeader(vm)
         SearchBox(vm)
         TabsRow(vm)
         if (vm.opening) {
             Box(Modifier.fillMaxWidth().height(2.dp).background(Accent))
         } else {
-            Line()
+            Spacer(Modifier.height(6.dp))
         }
 
         val listState = rememberLazyListState()
@@ -206,7 +207,11 @@ private fun ListHeader(vm: NotesViewModel) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 14.dp, end = 12.dp, top = 10.dp, bottom = 6.dp),
+            .padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 6.dp)
+            .height(56.dp)
+            .background(Panel, CardShape)
+            .border(1.dp, Line, CardShape)
+            .padding(start = 14.dp, end = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Image(
@@ -219,10 +224,10 @@ private fun ListHeader(vm: NotesViewModel) {
         Spacer(Modifier.weight(1f))
         Row(
             modifier = Modifier
-                .height(34.dp)
-                .background(Accent, RoundedCornerShape(50.dp))
+                .height(36.dp)
+                .background(Accent, PillShape)
                 .clickable { vm.createNote() }
-                .padding(horizontal = 13.dp),
+                .padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(Icons.Rounded.Add, contentDescription = "新建", tint = AccentInk, modifier = Modifier.size(18.dp))
@@ -232,8 +237,8 @@ private fun ListHeader(vm: NotesViewModel) {
         Spacer(Modifier.width(8.dp))
         Box(
             modifier = Modifier
-                .size(34.dp)
-                .background(Panel2, RoundedCornerShape(50.dp))
+                .size(36.dp)
+                .background(Panel2, PillShape)
                 .clickable { vm.toggleLook() },
             contentAlignment = Alignment.Center
         ) {
@@ -244,12 +249,12 @@ private fun ListHeader(vm: NotesViewModel) {
                 modifier = Modifier.size(18.dp)
             )
         }
-        Spacer(Modifier.width(8.dp))
+        Spacer(Modifier.width(6.dp))
         Box {
             Box(
                 modifier = Modifier
-                    .size(34.dp)
-                    .background(Panel2, RoundedCornerShape(50.dp))
+                    .size(36.dp)
+                    .background(Panel2, PillShape)
                     .clickable { menu = true },
                 contentAlignment = Alignment.Center
             ) {
@@ -315,12 +320,13 @@ private fun SearchBox(vm: NotesViewModel) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 4.dp)
-            .height(38.dp)
-            .background(Panel2, RoundedCornerShape(19.dp)),
+            .padding(horizontal = 10.dp, vertical = 4.dp)
+            .height(42.dp)
+            .background(Panel, PillShape)
+            .border(1.dp, Line, PillShape),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Spacer(Modifier.width(10.dp))
+        Spacer(Modifier.width(14.dp))
         Icon(Icons.Rounded.Search, contentDescription = null, tint = Muted, modifier = Modifier.size(17.dp))
         Spacer(Modifier.width(6.dp))
         BasicTextField(
@@ -341,23 +347,30 @@ private fun SearchBox(vm: NotesViewModel) {
 
 @Composable
 private fun TabsRow(vm: NotesViewModel) {
+    // 凹槽里的滑动胶囊：外层 track 是浅底，选中项浮起成实心胶囊
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 2.dp)
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 10.dp, vertical = 4.dp)
+            .height(40.dp)
+            .background(Panel2, PillShape)
+            .padding(3.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Tab.entries.forEach { item ->
             val selected = vm.tab == item
             Box(
                 modifier = Modifier
-                    .padding(horizontal = 3.dp)
-                    .background(if (selected) AccentSoft else Color.Transparent, RoundedCornerShape(50.dp))
-                    .clickable { vm.selectTab(item) }
-                    .padding(horizontal = 12.dp, vertical = 7.dp),
+                    .weight(1f)
+                    .fillMaxSize()
+                    .background(if (selected) Panel else Color.Transparent, PillShape)
+                    .clickable { vm.selectTab(item) },
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = item.label,
                     fontSize = 13.sp,
-                    color = if (selected) Accent else Muted,
+                    color = if (selected) Ink else Muted,
                     fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
                 )
             }
@@ -374,15 +387,24 @@ private fun NoteRow(vm: NotesViewModel, meta: NoteMeta) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 10.dp, vertical = 4.dp)
-            .background(Panel, RoundedCornerShape(14.dp))
+            .background(Panel, CardShape)
+            .border(1.dp, Line, CardShape)
             .clickable { vm.open(meta.id) }
-            .padding(start = 14.dp, end = 10.dp, top = 11.dp, bottom = 11.dp),
+            .padding(start = 16.dp, end = 8.dp, top = 13.dp, bottom = 13.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (meta.pinned) {
-                    Text("置顶", fontSize = 10.sp, color = Accent, modifier = Modifier.padding(end = 6.dp))
+                    Text(
+                        text = "置顶",
+                        fontSize = 10.sp,
+                        color = Accent,
+                        modifier = Modifier
+                            .padding(end = 6.dp)
+                            .background(AccentSoft, PillShape)
+                            .padding(horizontal = 6.dp, vertical = 1.dp)
+                    )
                 }
                 Text(
                     text = meta.title.ifBlank { "无标题" },

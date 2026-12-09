@@ -1,0 +1,29 @@
+
+ ⛅️ wrangler 4.61.0 (update available 4.172.1)
+──────────────────────────────────────────────
+
+Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
+🌀 Building list of assets...
+✨ Read 12 files from the assets directory D:\code\notes-app\public
+🌀 Starting asset upload...
+🌀 Found 5 new or modified static assets to upload. Proceeding with upload...
++ /sw.js
++ /style.css
++ /share.html
++ /app.js
++ /index.html
+Uploaded 1 of 5 assets
+Uploaded 3 of 5 assets
+Uploaded 5 of 5 assets
+✨ Success! Uploaded 5 files (7 already uploaded) (1.98 sec)
+
+Total Upload: 19.61 KiB / gzip: 6.01 KiB
+Your Worker has access to the following bindings:
+Binding                                                         Resource                  
+env.ASSETS                                                      Assets                    
+env.UPSTASH_URL ("https://finer-jackal-246338.upstash.io")      Environment Variable      
+
+Uploaded notes (10.15 sec)
+Deployed notes triggers (4.59 sec)
+  note.wenjun.eu.org (custom domain)
+Current Version ID: ff53858f-da2d-4d77-a0a3-c4768a5bb4b3
