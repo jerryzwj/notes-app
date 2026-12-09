@@ -2,6 +2,7 @@ package eu.wenjun.notes
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,7 +43,7 @@ fun LoginScreen(vm: NotesViewModel) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Bg)
+            .background(BgBrush)
             .padding(horizontal = 30.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -50,24 +51,25 @@ fun LoginScreen(vm: NotesViewModel) {
         Image(
             painter = painterResource(R.drawable.ic_mark),
             contentDescription = null,
-            modifier = Modifier.size(64.dp)
+            modifier = Modifier.size(76.dp)
         )
-        Spacer(Modifier.height(18.dp))
-        Text("简·笔记本", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Ink)
+        Spacer(Modifier.height(20.dp))
+        Text("简·笔记本", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Ink)
         Text(
             "私人笔记 · 云端同步",
             fontSize = 13.sp,
             color = Muted,
-            modifier = Modifier.padding(top = 6.dp)
+            modifier = Modifier.padding(top = 8.dp)
         )
 
-        Spacer(Modifier.height(30.dp))
+        Spacer(Modifier.height(34.dp))
 
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(50.dp)
-                .background(Panel2, RoundedCornerShape(16.dp)),
+                .height(54.dp)
+                .background(Panel, PillShape)
+                .border(1.dp, Line, PillShape),
             contentAlignment = Alignment.CenterStart
         ) {
             BasicTextField(
@@ -83,7 +85,7 @@ fun LoginScreen(vm: NotesViewModel) {
                 keyboardActions = KeyboardActions(onDone = { vm.login(password) }),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
+                    .padding(horizontal = 22.dp),
                 decorationBox = { inner ->
                     if (password.isEmpty()) {
                         Text("输入访问密码", color = Muted, fontSize = 16.sp)
@@ -93,12 +95,12 @@ fun LoginScreen(vm: NotesViewModel) {
             )
         }
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(18.dp))
 
         Button(
             onClick = { vm.login(password) },
             enabled = !vm.loading,
-            shape = RoundedCornerShape(50.dp),
+            shape = PillShape,
             colors = ButtonDefaults.buttonColors(
                 containerColor = Accent,
                 contentColor = AccentInk,
@@ -107,7 +109,7 @@ fun LoginScreen(vm: NotesViewModel) {
             ),
             modifier = Modifier
                 .fillMaxWidth()
-                .height(50.dp)
+                .height(54.dp)
         ) {
             Text(if (vm.loading) "登录中…" else "登录", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         }

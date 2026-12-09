@@ -61,6 +61,10 @@ val AccentInk: Color get() = if (Look.dark) Color(0xFF06211A) else Color(0xFFFFF
 /** 强调色的浅底：选中态胶囊、聚焦环用。 */
 val AccentSoft: Color get() = if (Look.dark) Color(0x2E3DDCAA) else Color(0x1F0E9E74)
 
+/** 分段切换的凹槽与滑块：深色下凹槽更暗、滑块更亮，浅色反过来。 */
+val TrackBg: Color get() = if (Look.dark) Color(0xFF121C18) else Color(0xFFE4EEE9)
+val ThumbBg: Color get() = if (Look.dark) Color(0xFF2A3B34) else Color(0xFFFFFFFF)
+
 /** 整屏背景：自上而下的极淡渐变，模拟流体云的光感，避免大块死平色。 */
 val BgBrush: Brush get() = Brush.verticalGradient(listOf(BgTop, Bg))
 

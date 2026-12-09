@@ -239,9 +239,30 @@ fun EditorScreen(vm: NotesViewModel) {
                         .weight(1f)
                         .fillMaxWidth()
                         .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                        .padding(horizontal = 18.dp, vertical = 14.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
+                    // 预览也要能看到标题和标签，否则一进来像丢了内容
+                    if (title.isNotBlank()) {
+                        Text(
+                            text = title,
+                            fontSize = 22.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Ink,
+                            lineHeight = 30.sp
+                        )
+                    }
+                    val tags = parseTags(tagsText)
+                    if (tags.isNotEmpty()) {
+                        Text(
+                            text = tags.joinToString("   ") { "#$it" },
+                            fontSize = 12.5.sp,
+                            color = Accent
+                        )
+                    }
+                    if (title.isNotBlank() || tags.isNotEmpty()) {
+                        Box(Modifier.fillMaxWidth().height(1.dp).background(Line))
+                    }
                     MarkdownView(body.text, onTapPosition = { pos ->
                         val p = pos.coerceIn(0, body.text.length)
                         body = TextFieldValue(body.text, TextRange(p))

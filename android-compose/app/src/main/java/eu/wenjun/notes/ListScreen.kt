@@ -353,7 +353,7 @@ private fun TabsRow(vm: NotesViewModel) {
             .fillMaxWidth()
             .padding(horizontal = 10.dp, vertical = 4.dp)
             .height(40.dp)
-            .background(Panel2, PillShape)
+            .background(TrackBg, PillShape)
             .padding(3.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -363,7 +363,7 @@ private fun TabsRow(vm: NotesViewModel) {
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxSize()
-                    .background(if (selected) Panel else Color.Transparent, PillShape)
+                    .background(if (selected) ThumbBg else Color.Transparent, PillShape)
                     .clickable { vm.selectTab(item) },
                 contentAlignment = Alignment.Center
             ) {
